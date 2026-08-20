@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop365</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='512' height='512' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='black'/%3E%3Ctext x='50%25' y='35%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial Black' font-size='120' fill='white'%3E🛍%3C/text%3E%3Ctext x='50%25' y='68%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial Black' font-size='140' font-weight='900' fill='white'%3E365%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='512' height='512' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='black'/%3E%3Ctext x='50%25' y='35%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial Black' font-size='120' fill='white'%3E🛍%3C/text%3E%3Ctext x='50%25' y='68%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial Black' font-size='140' font-weight='900' fill='white'%3E365%3C/text%3E%3C/svg%3E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:Inter,sans-serif;background:#0A0A14;color:#fff}
+.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(600px at 20% 10%,rgba(120,80,255,.25),transparent),radial-gradient(800px at 80% 20%,rgba(255,80,180,.18),transparent),#0A0A14}
+.container{max-width:1100px;margin:0 auto;padding:20px 20px 100px}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 0}
+.logo{display:flex;align-items:center;gap:10px}
+.icon{width:44px;height:44px;background:#000;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;border:1px solid rgba(255,255,255,.2)}
+h1 span{background:linear-gradient(90deg,#fff,#C4B5FD,#F0ABFC);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cart-btn{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#fff;padding:10px 16px;border-radius:999px;cursor:pointer}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.filter{padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#9CA3AF;cursor:pointer;font-size:13px}
+.filter.active{background:linear-gradient(90deg,#8B5CF6,#EC4899);color:#fff;border:0}
+.search{width:100%;padding:12px 16px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#fff;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:18px;overflow:hidden}
+.img{height:140px;background:linear-gradient(135deg,#111,#333);display:flex;align-items:center;justify-content:center;font-size:56px}
+.info{padding:12px}.cat{font-size:11px;color:#C4B5FD;text-transform:uppercase}.nome{font-weight:700}.prezzo{font-weight:800;margin:6px 0;font-size:18px}
+.btn{width:100%;padding:10px;border-radius:10px;border:0;background:linear-gradient(90deg,#8B5CF6,#EC4899);color:#fff;font-weight:700;cursor:pointer}
+.panel{position:fixed;top:0;right:-100%;width:380px;max-width:90%;height:100%;background:#11111B;border-left:1px solid rgba(255,255,255,.1);z-index:99;padding:20px;transition:.3s;overflow:auto}
+.panel.open{right:0}.item{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.tot{font-size:20px;font-weight:800;margin:16px 0}.wa{width:100%;padding:14px;border-radius:12px;border:0;background:#25D366;color:#fff;font-weight:800;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="container">
+<header><div class="logo"><div class="icon">365</div><h1><span>Shop365</span> 🛒</h1></div><button class="cart-btn" onclick="toggle()">🛒 (<span id="count">0</span>)</button></header>
+<input class="search" id="search" placeholder="Cerca..." oninput="render()">
+<div class="filters" id="filters"></div>
+<div class="grid" id="grid"></div>
+</div>
+<div class="panel" id="panel"><h2>Carrello</h2><div id="items" style="margin-top:14px"></div><div class="tot">Totale: €<span id="tot">0</span></div><button class="wa" onclick="ordina()">📲 Ordina WhatsApp</button><button class="btn" style="background:rgba(255,255,255,.08);margin-top:10px" onclick="toggle()">Chiudi</button></div>
+<script>
+const prodotti=[
+{id:1,nome:"Sneakers 365",cat:"Scarpe",prezzo:89,emoji:"👟"},
+{id:2,nome:"T-Shirt 365",cat:"Magliette",prezzo:19,emoji:"👕"},
+{id:3,nome:"Borsa 365",cat:"Borse",prezzo:129,emoji:"👜"},
+{id:4,nome:"Jeans 365",cat:"Pantaloni",prezzo:59,emoji:"👖"},
+{id:5,nome:"Cappellino 365",cat:"Accessori",prezzo:24,emoji:"🧢"},
+{id:6,nome:"Felpa 365",cat:"Magliette",prezzo:49,emoji:"🧥"},
+{id:7,nome:"Occhiali 365",cat:"Accessori",prezzo:39,emoji:"🕶️"},
+{id:8,nome:"Zaino 365",cat:"Borse",prezzo:69,emoji:"🎒"}
+];
+const cats=["Tutti",...new Set(prodotti.map(p=>p.cat))];
+let filtro="Tutti",cart=[];
+function init(){const f=document.getElementById('filters');f.innerHTML="";cats.forEach(c=>{let b=document.createElement('button');b.className='filter'+(c===filtro?' active':'');b.textContent=c;b.onclick=()=>{filtro=c;document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');render()};f.appendChild(b)})}
+function render(){const q=document.getElementById('search').value.toLowerCase();let list=prodotti.filter(p=>(filtro==="Tutti"||p.cat===filtro)&&p.nome.toLowerCase().includes(q));document.getElementById('grid').innerHTML=list.map(p=>`<div class="card"><div class="img">${p.emoji}</div><div class="info"><div class="cat">${p.cat}</div><div class="nome">${p.nome}</div><div class="prezzo">€${p.prezzo}</div><button class="btn" onclick="add(${p.id})">Aggiungi</button></div></div>`).join('')}
+function add(id){let p=prodotti.find(x=>x.id===id);let ex=cart.find(x=>x.id===id);if(ex)ex.qty++;else cart.push({...p,qty:1});upd()}
+function upd(){document.getElementById('count').textContent=cart.reduce((s,i)=>s+i.qty,0);let t=cart.reduce((s,i)=>s+i.prezzo*i.qty,0);document.getElementById('tot').textContent=t;document.getElementById('items').innerHTML=cart.map(i=>`<div class="item"><span>${i.emoji} ${i.nome} x${i.qty}</span><span>€${i.prezzo*i.qty}</span></div>`).join('')||"<p style='color:#9CA3AF'>Vuoto</p>"}
+function toggle(){document.getElementById('panel').classList.toggle('open')}
+function ordina(){if(!cart.length)return alert('Carrello vuoto!');let txt="Ciao Shop365! Ordine:%0A"+cart.map(i=>`- ${i.nome} x${i.qty}=€${i.prezzo*i.qty}`).join('%0A')+"%0ATot €"+document.getElementById('tot').textContent;window.open(`https://wa.me/393000000000?text=${txt}`,"_blank")}
+init();render();
+</script>
+</body>
+</html>
